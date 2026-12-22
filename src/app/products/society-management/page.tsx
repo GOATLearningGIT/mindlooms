@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { platformModules } from "@/config/content";
+import { site } from "@/config/site";
 
 export const metadata = pageMetadata({
   title: "Mindlooms Property — Society management software for Mumbai and India",
@@ -20,9 +21,24 @@ const ROLES = [
   { who: "Residents", d: "Raise a request, approve a visitor, pay dues and read notices from one app and see what happened next." },
 ];
 
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Mindlooms Property",
+  alternateName: "Mindlooms society management software",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: `${site.url}/products/society-management`,
+  description: metadata.description,
+  featureList: platformModules.map((m) => m.name),
+  areaServed: "IN",
+  publisher: { "@id": `${site.url}/#organization` },
+};
+
 export default function SocietyManagementPage() {
   return (
     <>
+      <JsonLd data={productJsonLd} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

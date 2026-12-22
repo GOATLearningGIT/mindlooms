@@ -65,7 +65,7 @@ export const processSteps = [
 export const faqs = [
   {
     q: "What does Mindlooms build?",
-    a: "Mindlooms is an India-origin technology company. We build proprietary software products, starting with a society management platform, alongside interactive 3D websites and digital experiences for real estate developers and ambitious businesses.",
+    a: "Mindlooms (also written Mind Looms) is an India-origin technology company based in Mumbai. We build proprietary software products, starting with a society management platform, alongside interactive 3D websites and digital experiences for real estate developers and ambitious businesses.",
   },
   {
     q: "Who is Mindlooms Property for, and how can we get started?",
@@ -74,6 +74,10 @@ export const faqs = [
   {
     q: "What makes an immersive 3D website different?",
     a: "Instead of static brochure pages, visitors move through the property via a cinematic exterior, camera moves, amenities and interactive hotspots, ending in a clear enquiry step built with WebGL and accessible fallbacks.",
+  },
+  {
+    q: "Where is Mindlooms based?",
+    a: "Mindlooms is headquartered in Ghatkopar West, Mumbai, Maharashtra, India, and works with societies, developers and businesses across India.",
   },
   {
     q: "How does a project begin?",

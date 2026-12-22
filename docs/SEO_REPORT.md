@@ -27,3 +27,12 @@
 - `/products/society-management` — dedicated landing page targeting society management software (Mumbai / India).
 - `/experiences` — dedicated showcase targeting interactive 3D real estate websites and architectural visualization.
 - Future case-study or architecture pages only when real client projects or live pilot deployments are confirmed.
+
+## 5. Brand-entity, AEO & GEO pass (2026-12-22)
+- **Brand variants:** `site.alternateNames` (Mind Looms, MindLooms, Mindloom, Mind Loom, …) feed `alternateName` on the Organization and WebSite schema and the `keywords` meta.
+- **Organization schema:** now `Organization` + `ProfessionalService` with Mumbai `PostalAddress`, `legalName`, `image`, and email/phone when configured.
+- **Product schema:** `SoftwareApplication` for Mindlooms Property on `/products/society-management` (no ratings or prices invented).
+- **FAQ / AEO:** added "Where is Mindlooms based?"; closed accordion answers are now in the HTML (hidden) so crawlers see every answer, not just the open one.
+- **GEO:** new `/llms.txt` route (`src/app/llms.txt/route.ts`), generated from `site` + `content` config.
+- **Verification:** set `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` in the deploy environment to emit Search Console / Bing tags.
+- **Off-site (not code):** a custom domain, a Google Business Profile at the Ghatkopar address, and consistent LinkedIn/Instagram/X profiles linking back are the biggest remaining ranking levers.

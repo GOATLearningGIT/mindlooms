@@ -20,6 +20,8 @@ const resolvedSiteUrl = (
 export const site = {
   name: "Mindlooms",
   legalName: "Mindlooms",
+  /** Spellings people actually type; feeds schema.org alternateName so search engines map them to us. */
+  alternateNames: ["Mind Looms", "MindLooms", "Mindloom", "Mind Loom", "Mindlooms India", "Mindlooms Mumbai"],
   tagline: "Intelligence, Interwoven.",
   brandLabel: "Technology. Intelligence. Design.",
   description:
@@ -39,6 +41,14 @@ export const contactInfo = {
     "Ghatkopar West, Mumbai 400086,",
     "Maharashtra, India.",
   ],
+  /** Same office as above, structured for schema.org PostalAddress. */
+  address: {
+    streetAddress: "502, 72 West Business Park, Gandhi Nagar, Kirti Vihar, Ghatkopar West",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "400086",
+    addressCountry: "IN",
+  },
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || null,
   socials: [

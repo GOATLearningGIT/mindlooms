@@ -63,6 +63,12 @@ export function FaqAccordion({ items }: { items: ReadonlyArray<Item> }) {
                   </m.div>
                 )}
               </AnimatePresence>
+              {/* Closed answers stay in the HTML (hidden) so crawlers and answer engines can read them. */}
+              {!isOpen && (
+                <div hidden>
+                  <p>{item.a}</p>
+                </div>
+              )}
             </li>
           );
         })}

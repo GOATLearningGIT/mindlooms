@@ -25,6 +25,25 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  keywords: [
+    site.name,
+    ...site.alternateNames,
+    "Mindlooms Property",
+    "society management software Mumbai",
+    "housing society management app India",
+    "immersive 3D real estate websites",
+    "WebGL property tours",
+    "AI automation company India",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
+  // Search Console / Bing Webmaster verification tokens; set in the deploy environment.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
@@ -43,7 +62,11 @@ export const metadata: Metadata = {
     title: "Mindlooms — Technology, thoughtfully woven",
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -64,10 +87,17 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${site.url}/#organization`,
       name: site.name,
+      legalName: site.legalName,
+      alternateName: site.alternateNames,
       url: site.url,
+      image: `${site.url}/opengraph-image`,
+      address: { "@type": "PostalAddress", ...contactInfo.address },
+      foundingLocation: { "@type": "Place", name: "Mumbai, India" },
+      ...(contactInfo.email ? { email: contactInfo.email } : {}),
+      ...(contactInfo.phone ? { telephone: contactInfo.phone } : {}),
       slogan: site.tagline,
       description: site.description,
       logo: `${site.url}/icon.svg`,
@@ -87,6 +117,8 @@ const organizationJsonLd = {
       "@id": `${site.url}/#website`,
       url: site.url,
       name: site.name,
+      alternateName: site.alternateNames,
+      description: site.description,
       inLanguage: site.language,
       publisher: { "@id": `${site.url}/#organization` },
     },
