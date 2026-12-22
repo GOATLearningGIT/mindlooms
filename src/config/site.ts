@@ -13,7 +13,7 @@ const resolvedSiteUrl = (
     : process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.NODE_ENV === "production"
-        ? "https://mindlooms.vercel.app"
+        ? "https://www.mindlooms.in"
         : "http://localhost:3000"
 ).replace(/\/$/, "");
 
