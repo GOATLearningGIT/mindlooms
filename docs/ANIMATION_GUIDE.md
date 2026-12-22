@@ -23,7 +23,7 @@ The boot script in src/app/layout.tsx checks session storage, reduced motion, de
 - **Immersive 3D Experiences (`src/features/immersive-experiences/ImmersiveExperience.tsx`, `three/ArchScene.tsx`)**:
   - Desktop (`>= 1024px`): Uses CSS `position: sticky` inside `lg:motion-safe:h-[290vh]` with full 5-stage `ScrollTrigger` camera choreography.
   - Mobile uses the existing portrait scene with a 195vh motion-safe track and Explore in 3D fallback.
-  - **Act 01 Blueprint Reveal (0–14% scroll)**: `BuildingModel.tsx` cross-fades a copper wireframe envelope (`wireMatRef`) into solid PBR limestone, bronze, and glass.
+  - **Act 01 Overview (0–14% scroll)**: aerial establishing shot of the GLB tower and its surroundings (the procedural wireframe reveal was retired with `BuildingModel.tsx`).
   - **Cinematic Camera & Multiple Realities**: `ScrollTrigger` drives `progress.current` (0..1) and calls `invalidate()` on `frameloop="demand"`. `CameraRig` interpolates along 5 `CatmullRomCurve3` waypoints (`CAM_WAYPOINTS`, `CAM_TARGETS`) and yields to `OrbitControls` (`enableZoom={false}`) when **Explore building** is active, or smoothly focuses on selected `ARCHITECTURAL_HOTSPOTS` / `FLOOR_BANDS`.
   - **Lighting Interpolation (`ArchitecturalLighting.tsx`)**: Smoothly interpolates sun position, color temperature, sky, fog, exposure (`ACESFilmicToneMapping`), and window/bollard emissive intensity across `day`, `golden`, and `night` modes (and automatically warms toward Golden Hour in Act 04 when in Daylight mode).
   - Adaptive DPR (`[1, 1.5]` dropping to `1` if frames exceed 34ms) and WebGL context-loss fallback to `ArchPoster.tsx`.

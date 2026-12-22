@@ -17,7 +17,7 @@ These rules apply to all AI coding assistants (Antigravity, Codex, Cursor, Claud
 - **Colour System**: Use the centralized **Mineral & Copper** tokens in `src/app/globals.css` and `src/config/tokens.ts`. Do not introduce generic cobalt/purple/neon accents or revert to pure grayscale.
 - **Protected Sections (DO NOT MODIFY without explicit user approval)**:
   - `src/features/society-management/` (`ProductWalkthrough.tsx`, `ProductDashboard.tsx`) — preserve `h-[220vh]`, sticky pinning, ScrollTrigger progress, and dashboard behavior.
-  - `src/features/immersive-experiences/` (`ImmersiveExperience.tsx`, `three/ArchScene.tsx`, `three/ArchPoster.tsx`) — preserve `h-[290vh]`, sticky pinning, camera curves, 3D geometry, realistic materials, and lighting.
+  - `src/features/immersive-experiences/` (`ImmersiveExperience.tsx`, `three/ArchScene.tsx`, `three/ArchPoster.tsx`) — preserve `h-[290vh]`, sticky pinning, camera curves, the GLB models in `public/models/` (regenerate via `docs/3D_MODELS.md`, never commit raw Blender exports), realistic materials, and lighting.
   - `src/features/brand-reveal/Intro.tsx` — preserve the **BEYOND INFINITY** 5-act sequence and 2100ms watchdog.
 - **Homepage Structure**: `/` must remain the 7-area layout (Hero, Society Management, Immersive 3D, Why Mindlooms, How We Work, Contact + FAQ, Footer).
 

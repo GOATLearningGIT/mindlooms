@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { createArchitecturalMaterials } from "../scene/ArchitecturalMaterials";
 import { ArchitecturalLighting } from "../scene/ArchitecturalLighting";
 import { EnvironmentSky } from "../scene/EnvironmentSky";
-import { ArchitecturalTower } from "../scene/BuildingModel";
-import { Landscaping } from "../scene/Landscaping";
+import { FlatModel, TowerModel } from "../scene/GlbModels";
+import { FLAT_CENTER, FLAT_VIEW, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
 import { CAM_TARGETS, CAM_WAYPOINTS, type FloorBand } from "../config/camera-presets";
 import type { ArchitecturalHotspot } from "../config/hotspots.config";
 import type { LightingMode } from "../config/lighting-presets";
@@ -31,6 +30,9 @@ export type SceneBridge = {
   selectedFloor: FloorBand | null;
   onReady: () => void;
   onFail: () => void;
+  /** When set, the tower is hidden and this furnished flat is shown as an orbitable dollhouse. */
+  interiorStyle: InteriorStyle | null;
+  onInteriorReady: () => void;
 };
 
 function CameraRig({ bridge }: { bridge: SceneBridge }) {
@@ -82,16 +84,21 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
     };
   }, [camera, gl.domElement, invalidate, rig.lookAtCur]);
 
+  const inside = bridge.interiorStyle !== null;
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    controls.enabled = bridge.exploreMode;
-    if (bridge.exploreMode) {
+    controls.enabled = bridge.exploreMode || inside;
+    if (inside) {
+      camera.position.set(...FLAT_VIEW);
+      controls.target.set(...FLAT_CENTER);
+      controls.update();
+    } else if (bridge.exploreMode) {
       controls.target.copy(rig.lookAtCur);
       controls.update();
     }
     invalidate();
-  }, [bridge.exploreMode, invalidate, rig.lookAtCur]);
+  }, [bridge.exploreMode, inside, camera, invalidate, rig.lookAtCur]);
 
   useEffect(() => {
     bridge.registerInvalidate(invalidate);
@@ -113,7 +120,9 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
     }
     const k = 1 - Math.exp(-Math.min(dt, 0.05) * 4.5);
 
-    if (bridge.exploreMode && controlsRef.current) {
+    if (inside && controlsRef.current) {
+      controlsRef.current.update();
+    } else if (bridge.exploreMode && controlsRef.current) {
       if (bridge.cameraFocus) {
         rig.p.set(...bridge.cameraFocus.position);
         rig.t.set(...bridge.cameraFocus.target);
@@ -167,7 +176,7 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
       const x = (rig.v.x * 0.5 + 0.5) * width;
       const y = (-rig.v.y * 0.5 + 0.5) * height;
       el.style.transform = `translate3d(calc(${x.toFixed(1)}px - 50%), calc(${y.toFixed(1)}px - 50%), 0)`;
-      el.dataset.front = rig.v.z < 1 ? "1" : "0";
+      el.dataset.front = !inside && rig.v.z < 1 ? "1" : "0";
     });
   });
 
@@ -190,37 +199,23 @@ function ContextWatcher({ onFail }: { onFail: () => void }) {
 
 function ArchitecturalWorld({ bridge }: { bridge: SceneBridge }) {
   const glowRef = useRef(0.12);
-  const materials = useMemo(() => createArchitecturalMaterials(), []);
-
-  useEffect(() => {
-    return () => materials.dispose();
-  }, [materials]);
+  const flat = INTERIOR_STYLES.find((f) => f.id === bridge.interiorStyle);
 
   return (
     <>
       <EnvironmentSky mode={bridge.lightingMode} scrollProgress={bridge.progress} />
       <ArchitecturalLighting mode={bridge.lightingMode} scrollProgress={bridge.progress} glowRef={glowRef} />
-      <Landscaping materials={materials} glowRef={glowRef} />
-      <ArchitecturalTower
-        position={[-5.5, 1.4, -2.5]}
-        size={7}
-        floors={24}
-        seed={3}
-        materials={materials}
-        glowRef={glowRef}
-        scrollProgress={bridge.progress}
-        selectedFloor={bridge.selectedFloor}
-      />
-      <ArchitecturalTower
-        position={[6.5, 1.4, -3.5]}
-        size={6}
-        floors={17}
-        seed={9}
-        materials={materials}
-        glowRef={glowRef}
-        scrollProgress={bridge.progress}
-        selectedFloor={bridge.selectedFloor}
-      />
+      {/* Tower stays mounted (hidden) while inside a flat, so returning never re-downloads it. */}
+      <group visible={!flat}>
+        <Suspense fallback={null}>
+          <TowerModel onLoaded={bridge.onReady} />
+        </Suspense>
+      </group>
+      {flat && (
+        <Suspense fallback={null}>
+          <FlatModel key={flat.id} url={flat.url} onLoaded={bridge.onInteriorReady} />
+        </Suspense>
+      )}
       <CameraRig bridge={bridge} />
       <ContextWatcher onFail={bridge.onFail} />
     </>
@@ -241,7 +236,9 @@ export default function ArchScene({ bridge }: { bridge: SceneBridge }) {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.04,
       }}
-      onCreated={() => bridge.onReady()}
+      onCreated={({ gl }) => {
+        gl.localClippingEnabled = true; // dollhouse cut on interior flats
+      }}
       style={{ position: "absolute", inset: 0 }}
       aria-hidden="true"
     >

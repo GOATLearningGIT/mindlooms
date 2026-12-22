@@ -8,6 +8,8 @@ import { ArchPoster } from "./three/ArchPoster";
 import type { CameraFocus, SceneBridge } from "./three/ArchScene";
 import { ExperienceControls } from "./components/ExperienceControls";
 import { FloorSelector } from "./components/FloorSelector";
+import { InteriorPicker } from "./components/InteriorPicker";
+import type { InteriorStyle } from "./config/models";
 import type { FloorBand } from "./config/camera-presets";
 import { ARCHITECTURAL_HOTSPOTS } from "./config/hotspots.config";
 import type { LightingMode } from "./config/lighting-presets";
@@ -20,16 +22,16 @@ const ArchScene = dynamic(() => import("./three/ArchScene"), { ssr: false });
 
 const STAGES = [
   {
-    title: "The blueprint",
-    text: "Architectural structure emerges from wireframe geometry into limestone, bronze and glass.",
+    title: "The overview",
+    text: "An aerial view sets the tower in its neighbourhood: streets, plaza and surrounding blocks.",
   },
   {
     title: "The arrival",
-    text: "An aerial approach establishes scale, surrounding landscape and the street-level entrance.",
+    text: "A street-level approach reveals the tower's full height, facade and entrance.",
   },
   {
-    title: "Amenity exploration",
-    text: "Move through the landscaped podium, reflecting pool and courtyard terraces.",
+    title: "Lobby & plaza",
+    text: "Arrive at the glazed lobby and landscaped plaza, then step inside a furnished home.",
   },
   {
     title: "Architecture & levels",
@@ -37,7 +39,7 @@ const STAGES = [
   },
   {
     title: "The signature shot",
-    text: "Golden-hour light settles across the towers, handing over to a low-friction sales inquiry.",
+    text: "Golden-hour light settles across the tower, handing over to a low-friction sales inquiry.",
   },
 ];
 
@@ -80,6 +82,8 @@ export function ImmersiveExperience() {
   const [selectedFloor, setSelectedFloor] = useState<FloorBand | null>(null);
   const [openHotspot, setOpenHotspot] = useState<string | null>(null);
   const [inquiry, setInquiry] = useState<string | null>(null);
+  const [interiorStyle, setInteriorStyle] = useState<InteriorStyle | null>(null);
+  const [interiorLoading, setInteriorLoading] = useState(false);
   const stageRef = useRef(0);
 
   useEffect(() => {
@@ -154,6 +158,13 @@ export function ImmersiveExperience() {
     invalidate.current = fn;
   }, []);
   const onFail = useCallback(() => setFailed(true), []);
+  const onInteriorReady = useCallback(() => setInteriorLoading(false), []);
+  const handleInterior = (next: InteriorStyle | null) => {
+    setOpenHotspot(null);
+    setSelectedFloor(null);
+    setInteriorLoading(next !== null && next !== interiorStyle);
+    setInteriorStyle(next);
+  };
 
   const hotspot = ARCHITECTURAL_HOTSPOTS.find((h) => h.id === openHotspot) ?? null;
 
@@ -191,9 +202,11 @@ export function ImmersiveExperience() {
     selectedFloor,
     onReady,
     onFail,
+    interiorStyle,
+    onInteriorReady,
   };
 
-  const showHotspots = live && ready && (stage === 3 || exploreMode || Boolean(openHotspot));
+  const showHotspots = live && ready && !interiorStyle && (stage === 3 || exploreMode || Boolean(openHotspot));
 
   return (
     <section id="experiences" data-theme="dark" aria-labelledby="exp-title" className="relative bg-bg text-fg">
@@ -230,7 +243,7 @@ export function ImmersiveExperience() {
                 className={cn(
                   "absolute inset-0 transition-opacity duration-700",
                   ready ? "opacity-100" : "opacity-0",
-                  exploreMode ? "cursor-grab active:cursor-grabbing" : "pointer-events-none",
+                  exploreMode || interiorStyle ? "cursor-grab active:cursor-grabbing" : "pointer-events-none",
                 )}
               >
                 <ArchScene bridge={bridge} />
@@ -281,6 +294,11 @@ export function ImmersiveExperience() {
                 onTogglePause={() => setPaused((p) => !p)}
                 canWebgl={canRender3D && !failed}
               />
+              {live && ready && (
+                <div className="hidden w-full justify-end lg:flex">
+                  <InteriorPicker style={interiorStyle} loading={interiorLoading} onChange={handleInterior} />
+                </div>
+              )}
               {!canRender3D && webglSupported && !failed && (
                 <button
                   type="button"
@@ -307,7 +325,7 @@ export function ImmersiveExperience() {
               )}
               {live && ready && (
                 <div className="mt-1">
-                  <FloorSelector selectedFloor={selectedFloor} onSelectFloor={handleSelectFloor} />
+                  {!interiorStyle && <FloorSelector selectedFloor={selectedFloor} onSelectFloor={handleSelectFloor} />}
                 </div>
               )}
             </div>
@@ -404,8 +422,9 @@ export function ImmersiveExperience() {
 
           {/* Mobile floor selector + active hotspot/floor details */}
           {live && ready && (
-            <div className="wrap pt-3 lg:hidden">
-              <FloorSelector selectedFloor={selectedFloor} onSelectFloor={handleSelectFloor} />
+            <div className="wrap flex flex-col gap-3 pt-3 lg:hidden">
+              <InteriorPicker style={interiorStyle} loading={interiorLoading} onChange={handleInterior} />
+              {!interiorStyle && <FloorSelector selectedFloor={selectedFloor} onSelectFloor={handleSelectFloor} />}
               {(hotspot || selectedFloor) && (
                 <div
                   role="region"

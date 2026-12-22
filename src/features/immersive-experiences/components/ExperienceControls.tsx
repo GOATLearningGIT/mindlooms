@@ -48,6 +48,7 @@ export function ExperienceControls({
                 key={id}
                 type="button"
                 aria-pressed={active}
+                aria-label={label}
                 onClick={() => onLightingChange(id)}
                 className={cn(
                   "inline-flex min-h-10 items-center gap-1.5 rounded-xs px-2.5 text-[0.8125rem] font-medium transition-colors",
@@ -55,7 +56,8 @@ export function ExperienceControls({
                 )}
               >
                 <Icon size={14} aria-hidden="true" />
-                <span>{label}</span>
+                {/* Icons only between lg and xl so the controls never collide with the left-hand labels. */}
+                <span className="max-lg:inline lg:max-xl:hidden">{label}</span>
               </button>
             );
           })}
