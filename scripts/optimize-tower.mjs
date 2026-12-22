@@ -3,7 +3,7 @@
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import {
-  dedup, prune, weld, simplify, compactPrimitive, instance, flatten, join, palette,
+  dedup, prune, weld, simplify, compactPrimitive, instance, flatten, join,
   textureCompress, meshopt, sparse,
 } from "@gltf-transform/functions";
 import { MeshoptEncoder, MeshoptSimplifier } from "meshoptimizer";
@@ -32,7 +32,7 @@ for (const mesh of doc.getRoot().listMeshes()) {
 await doc.transform(
   simplify({ simplifier: MeshoptSimplifier, error: 0.001 }),
   instance({ min: 5 }),
-  palette({ min: 5 }),
+  // No palette(): it merges materials and loses the names the night lighting looks up (led, lamp, b_room...).
   flatten(),
   join(),
   prune(),

@@ -1,19 +1,21 @@
 "use client";
 
-import { Building2, Loader2, Sofa } from "lucide-react";
+import { Building2, Eye, Loader2, Sofa } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { INTERIOR_STYLES, type InteriorStyle } from "../config/models";
+import { FLAT_ROOMS, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
 
 type Props = {
   style: InteriorStyle | null;
   loading: boolean;
   onChange: (style: InteriorStyle | null) => void;
+  room: string | null;
+  onRoomChange: (room: string | null) => void;
 };
 
 /** "Step inside" a residence: each style's model downloads only when it is chosen. */
-export function InteriorPicker({ style, loading, onChange }: Props) {
+export function InteriorPicker({ style, loading, onChange, room, onRoomChange }: Props) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 lg:justify-end">
       <div
         role="group"
         aria-label="Step inside a residence: interior style"
@@ -40,6 +42,32 @@ export function InteriorPicker({ style, loading, onChange }: Props) {
         ))}
       </div>
       {style && (
+        <div
+          role="group"
+          aria-label="Walk through the residence: choose a room"
+          className="inline-flex flex-wrap items-center rounded-sm border border-line bg-bg/90 p-0.5 backdrop-blur-sm"
+        >
+          <span className="mono-label inline-flex items-center gap-1.5 px-2 text-muted">
+            <Eye size={13} aria-hidden="true" />
+            View
+          </span>
+          {[{ id: null, label: "Overview" }, ...FLAT_ROOMS].map((r) => (
+            <button
+              key={r.id ?? "overview"}
+              type="button"
+              aria-pressed={room === r.id}
+              onClick={() => onRoomChange(r.id)}
+              className={cn(
+                "inline-flex min-h-10 items-center rounded-xs px-2.5 text-[0.8125rem] font-medium transition-colors",
+                room === r.id ? "bg-fg text-bg" : "text-muted hover:text-fg",
+              )}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {style && (
         <button
           type="button"
           onClick={() => onChange(null)}
@@ -50,7 +78,7 @@ export function InteriorPicker({ style, loading, onChange }: Props) {
         </button>
       )}
       <p aria-live="polite" className="sr-only">
-        {style ? (loading ? "Loading interior…" : "Interior loaded. Drag to look around.") : ""}
+        {style ? (loading ? "Loading interior…" : room ? "Standing in the room. Drag to look around." : "Interior loaded. Drag to orbit.") : ""}
       </p>
     </div>
   );

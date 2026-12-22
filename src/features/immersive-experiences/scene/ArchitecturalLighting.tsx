@@ -147,8 +147,8 @@ export function ArchitecturalLighting({ mode, scrollProgress, glowRef }: Props) 
         color={LIGHTING_PRESETS.day.fillColor}
       />
       {/* Warm architectural soffit bounce lights (no shadow casting -> zero shadow cost) */}
-      <pointLight ref={arrivalLightRef} position={[5.5, 2.35, 6.4]} color="#FFD6A0" intensity={1.2} distance={14} decay={1.6} />
-      <pointLight ref={poolLightRef} position={[-3.2, 1.85, 4.4]} color="#88CED4" intensity={0.8} distance={12} decay={1.8} />
+      <pointLight ref={arrivalLightRef} position={[0.9, 0.7, 2.6]} color="#FFD6A0" intensity={1.2} distance={14} decay={1.6} />
+      <pointLight ref={poolLightRef} position={[4, 0.8, 5]} color="#FFD9A8" intensity={0.8} distance={12} decay={1.8} />
     </>
   );
 }

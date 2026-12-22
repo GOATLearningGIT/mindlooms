@@ -7,7 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { ArchitecturalLighting } from "../scene/ArchitecturalLighting";
 import { EnvironmentSky } from "../scene/EnvironmentSky";
 import { FlatModel, TowerModel } from "../scene/GlbModels";
-import { FLAT_CENTER, FLAT_VIEW, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
+import { FLAT_CENTER, FLAT_ROOMS, FLAT_VIEW, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
 import { CAM_TARGETS, CAM_WAYPOINTS, type FloorBand } from "../config/camera-presets";
 import type { ArchitecturalHotspot } from "../config/hotspots.config";
 import type { LightingMode } from "../config/lighting-presets";
@@ -32,6 +32,8 @@ export type SceneBridge = {
   onFail: () => void;
   /** When set, the tower is hidden and this furnished flat is shown as an orbitable dollhouse. */
   interiorStyle: InteriorStyle | null;
+  /** Inside a flat: null = dollhouse overview, otherwise a FLAT_ROOMS id to stand in and look around. */
+  interiorRoom: string | null;
   onInteriorReady: () => void;
 };
 
@@ -85,20 +87,34 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
   }, [camera, gl.domElement, invalidate, rig.lookAtCur]);
 
   const inside = bridge.interiorStyle !== null;
+  const room = inside ? FLAT_ROOMS.find((r) => r.id === bridge.interiorRoom) ?? null : null;
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
     controls.enabled = bridge.exploreMode || inside;
-    if (inside) {
-      camera.position.set(...FLAT_VIEW);
-      controls.target.set(...FLAT_CENTER);
-      controls.update();
-    } else if (bridge.exploreMode) {
-      controls.target.copy(rig.lookAtCur);
-      controls.update();
+    if (room) {
+      // Stand in the room: orbiting a point 1 cm ahead of the eye = turning your head.
+      const eye = new THREE.Vector3(...room.eye);
+      const dir = new THREE.Vector3(...room.look).sub(eye).normalize();
+      camera.position.copy(eye);
+      controls.target.copy(eye).addScaledVector(dir, 0.01);
+      controls.rotateSpeed = -0.35;
+      controls.minPolarAngle = 0.5;
+      controls.maxPolarAngle = Math.PI - 0.6;
+    } else {
+      controls.rotateSpeed = 1;
+      controls.minPolarAngle = 0.22;
+      controls.maxPolarAngle = Math.PI / 2 - 0.05;
+      if (inside) {
+        camera.position.set(...FLAT_VIEW);
+        controls.target.set(...FLAT_CENTER);
+      } else if (bridge.exploreMode) {
+        controls.target.copy(rig.lookAtCur);
+      }
     }
+    controls.update();
     invalidate();
-  }, [bridge.exploreMode, inside, camera, invalidate, rig.lookAtCur]);
+  }, [bridge.exploreMode, inside, room, camera, invalidate, rig.lookAtCur]);
 
   useEffect(() => {
     bridge.registerInvalidate(invalidate);
@@ -112,9 +128,12 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
 
   useFrame((state, dt) => {
     if (state.camera instanceof THREE.PerspectiveCamera) {
-      const targetFov = state.size.width < state.size.height ? 52 : 36;
-      if (state.camera.fov !== targetFov) {
+      const portrait = state.size.width < state.size.height;
+      const targetFov = room ? (portrait ? 80 : 68) : portrait ? 52 : 36;
+      const targetNear = room ? 0.05 : 0.5; // furniture is close when standing in a room
+      if (state.camera.fov !== targetFov || state.camera.near !== targetNear) {
         state.camera.fov = targetFov;
+        state.camera.near = targetNear;
         state.camera.updateProjectionMatrix();
       }
     }
@@ -208,12 +227,18 @@ function ArchitecturalWorld({ bridge }: { bridge: SceneBridge }) {
       {/* Tower stays mounted (hidden) while inside a flat, so returning never re-downloads it. */}
       <group visible={!flat}>
         <Suspense fallback={null}>
-          <TowerModel onLoaded={bridge.onReady} />
+          <TowerModel onLoaded={bridge.onReady} glowRef={glowRef} />
         </Suspense>
       </group>
       {flat && (
         <Suspense fallback={null}>
-          <FlatModel key={flat.id} url={flat.url} onLoaded={bridge.onInteriorReady} />
+          <FlatModel
+            key={flat.id}
+            url={flat.url}
+            cut={bridge.interiorRoom === null}
+            glowRef={glowRef}
+            onLoaded={bridge.onInteriorReady}
+          />
         </Suspense>
       )}
       <CameraRig bridge={bridge} />

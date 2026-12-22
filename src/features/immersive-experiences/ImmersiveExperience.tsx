@@ -84,6 +84,7 @@ export function ImmersiveExperience() {
   const [inquiry, setInquiry] = useState<string | null>(null);
   const [interiorStyle, setInteriorStyle] = useState<InteriorStyle | null>(null);
   const [interiorLoading, setInteriorLoading] = useState(false);
+  const [interiorRoom, setInteriorRoom] = useState<string | null>(null);
   const stageRef = useRef(0);
 
   useEffect(() => {
@@ -164,6 +165,7 @@ export function ImmersiveExperience() {
     setSelectedFloor(null);
     setInteriorLoading(next !== null && next !== interiorStyle);
     setInteriorStyle(next);
+    if (next === null) setInteriorRoom(null); // keep the room when switching styles, to compare them
   };
 
   const hotspot = ARCHITECTURAL_HOTSPOTS.find((h) => h.id === openHotspot) ?? null;
@@ -203,6 +205,7 @@ export function ImmersiveExperience() {
     onReady,
     onFail,
     interiorStyle,
+    interiorRoom,
     onInteriorReady,
   };
 
@@ -296,7 +299,13 @@ export function ImmersiveExperience() {
               />
               {live && ready && (
                 <div className="hidden w-full justify-end lg:flex">
-                  <InteriorPicker style={interiorStyle} loading={interiorLoading} onChange={handleInterior} />
+                  <InteriorPicker
+                    style={interiorStyle}
+                    loading={interiorLoading}
+                    onChange={handleInterior}
+                    room={interiorRoom}
+                    onRoomChange={setInteriorRoom}
+                  />
                 </div>
               )}
               {!canRender3D && webglSupported && !failed && (
@@ -331,7 +340,7 @@ export function ImmersiveExperience() {
             </div>
 
             {/* Info card: hotspot details, selected floor level, or stage-4 conversion */}
-            {(hotspot || selectedFloor || (stage === 4 && live)) && (
+            {(hotspot || selectedFloor || (stage === 4 && live && !interiorStyle)) && (
               <div
                 role="region"
                 aria-label={hotspot ? hotspot.title : selectedFloor ? selectedFloor.label : "Concept inquiry panel"}
@@ -423,7 +432,13 @@ export function ImmersiveExperience() {
           {/* Mobile floor selector + active hotspot/floor details */}
           {live && ready && (
             <div className="wrap flex flex-col gap-3 pt-3 lg:hidden">
-              <InteriorPicker style={interiorStyle} loading={interiorLoading} onChange={handleInterior} />
+              <InteriorPicker
+                    style={interiorStyle}
+                    loading={interiorLoading}
+                    onChange={handleInterior}
+                    room={interiorRoom}
+                    onRoomChange={setInteriorRoom}
+                  />
               {!interiorStyle && <FloorSelector selectedFloor={selectedFloor} onSelectFloor={handleSelectFloor} />}
               {(hotspot || selectedFloor) && (
                 <div
