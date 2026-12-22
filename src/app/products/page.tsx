@@ -7,9 +7,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { platformModules, realEstateProducts } from "@/config/content";
 
 export const metadata = pageMetadata({
-  title: "Products — Mindlooms Real Estate Suite",
+  title: "Real Estate Software Products",
   description:
-    "Mindlooms Real Estate is one configurable platform with four commercial products: Mindlooms Sales, Mindlooms Develop, Mindlooms Property (flagship society management), and Mindlooms ERP.",
+    "Mindlooms Real Estate: one platform, four products. Mindlooms Sales, Develop, Property (society management) and ERP for developers and societies.",
   path: "/products",
 });
 

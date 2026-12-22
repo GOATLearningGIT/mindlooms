@@ -62,6 +62,7 @@ export const contactInfo = {
 export type NavItem = { label: string; href: string };
 
 export const primaryNav: NavItem[] = [
+  { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "Experiences", href: "/experiences" },
   { label: "About", href: "/about" },
@@ -82,6 +83,7 @@ export const footerNav = {
   ],
   company: [
     { label: "About Mindlooms", href: "/about" },
+    { label: "Software development services", href: "/services" },
     { label: "Contact", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Use", href: "/terms" },

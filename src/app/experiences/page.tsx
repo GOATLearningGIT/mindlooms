@@ -9,7 +9,7 @@ import { site } from "@/config/site";
 export const metadata = pageMetadata({
   title: "Immersive 3D websites for real estate",
   description:
-    "Mindlooms designs and builds interactive 3D websites, virtual property tours and WebGL real estate experiences for developers and ambitious businesses, with fast, accessible fallbacks.",
+    "Interactive 3D websites, virtual property tours and WebGL real estate experiences for developers and ambitious businesses, built fast and accessible.",
   path: "/experiences",
 });
 

@@ -171,3 +171,62 @@ export const realEstateProducts = [
     ctaLabel: "Register enterprise interest",
   },
 ] as const;
+
+/** Software development services: shared by /services, its schema and /llms.txt. */
+export const services = [
+  {
+    name: "Custom software development",
+    text: "Business software built around how your team actually works: internal tools, portals, dashboards and workflow systems, with documentation for long-term ownership.",
+  },
+  {
+    name: "SaaS product development",
+    text: "From first specification to a multi-tenant product in production. We build and run our own SaaS platform, Mindlooms Property, so we design for real users, billing and scale from day one.",
+  },
+  {
+    name: "AI and intelligent automation",
+    text: "Automation and AI features placed where they remove repetitive work or errors: routing, reminders, document handling and decision support, with people kept in control.",
+  },
+  {
+    name: "Web application development",
+    text: "Fast, accessible web applications and premium corporate websites, tested on real devices including mid-range Android phones.",
+  },
+  {
+    name: "Immersive 3D and WebGL websites",
+    text: "Interactive architectural models, virtual property tours and scroll-driven 3D storytelling for real estate developers and ambitious brands.",
+  },
+  {
+    name: "Cloud systems and integrations",
+    text: "Scalable architecture, databases and integrations with CRMs, payment gateways, access-control hardware and existing business tools.",
+  },
+  {
+    name: "Product design (UI/UX)",
+    text: "Information architecture, interface and interaction design, and motion, designed deliberately and validated with the people who will use it.",
+  },
+  {
+    name: "Real estate and property technology",
+    text: "Society management, property sales, development lifecycle and ERP software for housing societies, property managers and developers.",
+  },
+] as const;
+
+export const serviceFaqs = [
+  {
+    q: "What does Mindlooms do as a software development company?",
+    a: "Mindlooms is a software development company in Mumbai, India. It designs and builds custom software, SaaS products, AI and automation systems, web applications and immersive 3D websites for businesses, startups and real estate developers.",
+  },
+  {
+    q: "Why choose Mindlooms as a software development partner?",
+    a: "Mindlooms builds and maintains its own software products, so client work gets the same product discipline: engineering-led architecture, design in the details, honest status labels and maintainable code. Every inquiry is read by the team that would build the work.",
+  },
+  {
+    q: "Does Mindlooms build AI and automation solutions?",
+    a: "Yes. Mindlooms adds AI and intelligent automation where it removes repetitive work or errors, such as routing requests, reminders, escalations and document handling, while people stay in control of important decisions.",
+  },
+  {
+    q: "Which industries does Mindlooms work with?",
+    a: "Mindlooms has deep focus in real estate and property technology, including housing societies, property managers and developers, and also builds custom software and websites for ambitious businesses across India.",
+  },
+  {
+    q: "What technologies does Mindlooms use?",
+    a: "Modern web and cloud technology including TypeScript, React, Next.js, Node.js, PostgreSQL, Three.js and WebGL, chosen per project on technical merit.",
+  },
+] as const;

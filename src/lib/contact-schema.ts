@@ -1,4 +1,7 @@
 import { z } from "zod";
+
+// The CSP forbids eval; skip Zod's `new Function` JIT probe so browsers log no CSP violation.
+z.config({ jitless: true });
 import { contactLimits as L, inquiryInterests, type InquiryInterest } from "@/config/site";
 
 const interestValues = inquiryInterests.map((i) => i.value) as [InquiryInterest, ...InquiryInterest[]];

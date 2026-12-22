@@ -111,7 +111,7 @@ export function Showcase({ label, labels, interval = 4.2, children }: Props) {
               <span data-timer="" aria-hidden="true" />
             </button>
           ))}
-          <button type="button" className={styles.auto} aria-label={"Automatic playback for " + label}
+          <button type="button" className={styles.auto} aria-label={"Auto playback for " + label}
             aria-pressed={!manual} onClick={() => setManual(m => !m)}>Auto</button>
         </div>
       )}

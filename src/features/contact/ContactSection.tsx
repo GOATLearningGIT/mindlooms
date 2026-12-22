@@ -21,6 +21,7 @@ export function ContactSection({
   showFaq?: boolean;
 }) {
   const Heading = heading;
+  const SubHeading = heading === "h1" ? "h2" : "h3";
   const faqJsonLd = showFaq
     ? {
         "@context": "https://schema.org",
@@ -88,7 +89,7 @@ export function ContactSection({
             <div className="grid-12 gap-y-8">
               <div className="col-span-12 lg:col-span-4">
                 <p className="eyebrow">Questions</p>
-                <h3 className="mt-4 font-display text-h2 font-semibold">Answered plainly.</h3>
+                <SubHeading className="mt-4 font-display text-h2 font-semibold">Answered plainly.</SubHeading>
                 <p className="mt-3 text-[0.9375rem] text-muted">
                   Honest answers about what we build, pilot availability and how to start.
                 </p>

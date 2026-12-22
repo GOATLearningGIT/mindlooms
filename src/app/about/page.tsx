@@ -6,9 +6,9 @@ import { Vision } from "@/components/sections/Vision";
 import { WhyMindlooms } from "@/features/why-mindlooms/WhyMindlooms";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About — Software, AI & Design Company in Mumbai",
   description:
-    "Mindlooms is an India-origin technology, AI and creative innovation company building scalable software products, intelligent automation and premium digital experiences.",
+    "Mindlooms is a Mumbai technology, AI and design company building scalable software products, intelligent automation and premium digital experiences.",
   path: "/about",
 });
 

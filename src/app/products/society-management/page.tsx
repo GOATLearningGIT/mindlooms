@@ -7,9 +7,9 @@ import { platformModules } from "@/config/content";
 import { site } from "@/config/site";
 
 export const metadata = pageMetadata({
-  title: "Mindlooms Property — Society management software for Mumbai and India",
+  title: "Mindlooms Property: Society Management Software",
   description:
-    "Mindlooms Property is a connected housing society management platform: visitor and gate management, security operations, accounting, maintenance, resident communication and intelligent automation.",
+    "Housing society management software for Mumbai and India: visitor and gate management, security, accounting, maintenance and resident communication.",
   path: "/products/society-management",
 });
 

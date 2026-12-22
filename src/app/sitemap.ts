@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 
 const routes: Array<{ path: string; priority: number }> = [
   { path: "", priority: 1 },
+  { path: "/services", priority: 0.9 },
   { path: "/products", priority: 0.8 },
   { path: "/products/society-management", priority: 0.9 },
   { path: "/experiences", priority: 0.9 },

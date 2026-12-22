@@ -310,7 +310,7 @@ export function ProcessJourney() {
                 })}
                 <button
                   type="button"
-                  aria-label="Automatic playback for How we work"
+                  aria-label="Auto playback for How we work"
                   aria-pressed={!manual}
                   onClick={() => setManual((m) => !m)}
                   className={styles.autoToggle}

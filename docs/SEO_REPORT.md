@@ -36,3 +36,9 @@
 - **GEO:** new `/llms.txt` route (`src/app/llms.txt/route.ts`), generated from `site` + `content` config.
 - **Verification:** set `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` in the deploy environment to emit Search Console / Bing tags.
 - **Off-site (not code):** a custom domain, a Google Business Profile at the Ghatkopar address, and consistent LinkedIn/Instagram/X profiles linking back are the biggest remaining ranking levers.
+
+## 6. Services page + score loop (2026-12-22)
+- **New `/services` route** targeting "software development company Mumbai / India", custom software, SaaS, AI automation, web apps, cloud, UI/UX. `Service` + `OfferCatalog` + `FAQPage` schema; linked from header nav, footer, sitemap (0.9) and `/llms.txt`. Content lives in `services` / `serviceFaqs` in `src/config/content.ts` (no invented clients, stats or awards).
+- **Lighthouse 12 (local prod build), all 9 routes:** SEO 100, Accessibility 100, Best Practices 100, zero failing audits.
+  - Fixed: contact heading order (FAQ heading now one level below the section heading), "Auto" toggle accessible names, CSP violation from Zod's eval probe (`z.config({ jitless: true })`).
+- **Custom checks, all routes:** exactly one `<h1>`, canonical present, titles ≤ 65 chars, descriptions 50–160 chars, no duplicate titles/descriptions, all JSON-LD parses, every route in the sitemap.
