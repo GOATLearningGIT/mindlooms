@@ -42,3 +42,9 @@
 - **Lighthouse 12 (local prod build), all 9 routes:** SEO 100, Accessibility 100, Best Practices 100, zero failing audits.
   - Fixed: contact heading order (FAQ heading now one level below the section heading), "Auto" toggle accessible names, CSP violation from Zod's eval probe (`z.config({ jitless: true })`).
 - **Custom checks, all routes:** exactly one `<h1>`, canonical present, titles ≤ 65 chars, descriptions 50–160 chars, no duplicate titles/descriptions, all JSON-LD parses, every route in the sitemap.
+
+## 7. Indexing status (Dec 2026)
+- Google `site:mindlooms.in` returned **0 results**: the domain was not indexed yet, so it could not rank even for its own name.
+- `mindlooms.vercel.app` is an old, separate Vercel project serving a stale copy whose canonical points to itself. Redirect it to https://www.mindlooms.in (or delete that project) in its own Vercel dashboard.
+- IndexNow key file: `public/c90734ae3f6a91b75f5ef89df068bdc3.txt` (public by design; used to notify Bing/Yandex of new URLs). Re-ping after adding pages:
+  `curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d '{"host":"www.mindlooms.in","key":"c90734ae3f6a91b75f5ef89df068bdc3","urlList":[...]}'`
