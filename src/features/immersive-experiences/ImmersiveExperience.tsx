@@ -9,7 +9,7 @@ import type { CameraFocus, SceneBridge } from "./three/ArchScene";
 import { ExperienceControls } from "./components/ExperienceControls";
 import { FloorSelector } from "./components/FloorSelector";
 import { InteriorPicker } from "./components/InteriorPicker";
-import type { InteriorStyle } from "./config/models";
+import { roomsFor, type InteriorStyle } from "./config/models";
 import type { FloorBand } from "./config/camera-presets";
 import { ARCHITECTURAL_HOTSPOTS } from "./config/hotspots.config";
 import type { LightingMode } from "./config/lighting-presets";
@@ -165,7 +165,8 @@ export function ImmersiveExperience() {
     setSelectedFloor(null);
     setInteriorLoading(next !== null && next !== interiorStyle);
     setInteriorStyle(next);
-    if (next === null) setInteriorRoom(null); // keep the room when switching styles, to compare them
+    // Keep the room when switching styles, to compare them; drop it if that style has no such view (360° renders).
+    setInteriorRoom((r) => (next !== null && roomsFor(next).some((x) => x.id === r) ? r : null));
   };
 
   const hotspot = ARCHITECTURAL_HOTSPOTS.find((h) => h.id === openHotspot) ?? null;

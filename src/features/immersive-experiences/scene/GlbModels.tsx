@@ -57,11 +57,13 @@ export function TowerModel({ onLoaded, glowRef }: { onLoaded: () => void; glowRe
 export function FlatModel({
   url,
   cut,
+  hidden = false,
   glowRef,
   onLoaded,
 }: {
   url: string;
   cut: boolean;
+  hidden?: boolean;
   glowRef: Glow;
   onLoaded: () => void;
 }) {
@@ -102,7 +104,7 @@ export function FlatModel({
   }, [gltf, onLoaded, invalidate]);
 
   return (
-    <>
+    <group visible={!hidden}>
       <primitive object={gltf.scene} />
       {FLAT_FILL_LIGHTS.map((p, i) => (
         <pointLight
@@ -116,6 +118,25 @@ export function FlatModel({
           decay={1.6}
         />
       ))}
-    </>
+    </group>
+  );
+}
+
+/** Equirectangular 360° render on the inside of a sphere around the eye; unlit, so it looks exactly as rendered. */
+export function Panorama({ url, position }: { url: string; position: [number, number, number] }) {
+  const loaded = useLoader(THREE.TextureLoader, url);
+  const invalidate = useThree((s) => s.invalidate);
+  const map = useMemo(() => {
+    const t = loaded.clone(); // shares the image; the clone is ours to configure
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }, [loaded]);
+  useEffect(() => invalidate(), [map, invalidate]);
+  return (
+    <mesh position={position} scale={[-1, 1, 1]}>
+      <sphereGeometry args={[30, 64, 32]} />
+      <meshBasicMaterial map={map} side={THREE.BackSide} fog={false} toneMapped={false} />
+    </mesh>
   );
 }

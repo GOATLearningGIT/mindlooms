@@ -2,7 +2,7 @@
 
 import { Building2, Eye, Loader2, Sofa } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { FLAT_ROOMS, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
+import { INTERIOR_STYLES, roomsFor, type InteriorStyle } from "../config/models";
 
 type Props = {
   style: InteriorStyle | null;
@@ -51,7 +51,7 @@ export function InteriorPicker({ style, loading, onChange, room, onRoomChange }:
             <Eye size={13} aria-hidden="true" />
             View
           </span>
-          {[{ id: null, label: "Overview" }, ...FLAT_ROOMS].map((r) => (
+          {[{ id: null, label: "Overview" }, ...roomsFor(style)].map((r) => (
             <button
               key={r.id ?? "overview"}
               type="button"

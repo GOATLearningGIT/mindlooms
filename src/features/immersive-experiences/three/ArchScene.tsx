@@ -6,8 +6,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { ArchitecturalLighting } from "../scene/ArchitecturalLighting";
 import { EnvironmentSky } from "../scene/EnvironmentSky";
-import { FlatModel, TowerModel } from "../scene/GlbModels";
-import { FLAT_CENTER, FLAT_ROOMS, FLAT_VIEW, INTERIOR_STYLES, type InteriorStyle } from "../config/models";
+import { FlatModel, Panorama, TowerModel } from "../scene/GlbModels";
+import { FLAT_CENTER, FLAT_VIEW, INTERIOR_STYLES, roomsFor, type InteriorStyle } from "../config/models";
 import { CAM_TARGETS, CAM_WAYPOINTS, type FloorBand } from "../config/camera-presets";
 import type { ArchitecturalHotspot } from "../config/hotspots.config";
 import type { LightingMode } from "../config/lighting-presets";
@@ -87,7 +87,7 @@ function CameraRig({ bridge }: { bridge: SceneBridge }) {
   }, [camera, gl.domElement, invalidate, rig.lookAtCur]);
 
   const inside = bridge.interiorStyle !== null;
-  const room = inside ? FLAT_ROOMS.find((r) => r.id === bridge.interiorRoom) ?? null : null;
+  const room = inside ? roomsFor(bridge.interiorStyle).find((r) => r.id === bridge.interiorRoom) ?? null : null;
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
@@ -219,6 +219,7 @@ function ContextWatcher({ onFail }: { onFail: () => void }) {
 function ArchitecturalWorld({ bridge }: { bridge: SceneBridge }) {
   const glowRef = useRef(0.12);
   const flat = INTERIOR_STYLES.find((f) => f.id === bridge.interiorStyle);
+  const pano = roomsFor(bridge.interiorStyle).find((r) => r.id === bridge.interiorRoom && r.pano);
 
   return (
     <>
@@ -230,12 +231,18 @@ function ArchitecturalWorld({ bridge }: { bridge: SceneBridge }) {
           <TowerModel onLoaded={bridge.onReady} glowRef={glowRef} />
         </Suspense>
       </group>
+      {pano?.pano && (
+        <Suspense fallback={null}>
+          <Panorama url={pano.pano.url} position={pano.eye} />
+        </Suspense>
+      )}
       {flat && (
         <Suspense fallback={null}>
           <FlatModel
             key={flat.id}
             url={flat.url}
             cut={bridge.interiorRoom === null}
+            hidden={Boolean(pano)}
             glowRef={glowRef}
             onLoaded={bridge.onInteriorReady}
           />

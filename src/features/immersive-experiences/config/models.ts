@@ -28,7 +28,14 @@ export const FLAT_VIEW: [number, number, number] = [21, 16, 11];
  * living + sofa by the front glass, kitchen on the back wall, dining between, two bedrooms on the right,
  * balcony wrapping the front-left corner.
  */
-export type FlatRoom = { id: string; label: string; eye: [number, number, number]; look: [number, number, number] };
+export type FlatRoom = {
+  id: string;
+  label: string;
+  eye: [number, number, number];
+  look: [number, number, number];
+  /** Photoreal 360° render (equirectangular) shown instead of the live model; only for `style`. */
+  pano?: { url: string; style: InteriorStyle };
+};
 
 export const FLAT_ROOMS: ReadonlyArray<FlatRoom> = [
   { id: "living", label: "Living", eye: [7.6, 1.6, -1.1], look: [2.5, 1.0, -4.2] },
@@ -36,7 +43,17 @@ export const FLAT_ROOMS: ReadonlyArray<FlatRoom> = [
   { id: "bedroom", label: "Bedroom", eye: [9.2, 1.6, -5.4], look: [11.6, 0.8, -1.2] },
   { id: "bedroom2", label: "Second bedroom", eye: [13.2, 1.6, -4.8], look: [15.4, 0.8, -1.2] },
   { id: "balcony", label: "Balcony", eye: [7.2, 1.6, 1.1], look: [-1.5, 1.3, -1.5] },
+  {
+    id: "pano-living",
+    label: "360° render",
+    eye: [7.6, 1.6, -1.1],
+    look: [2.5, 1.6, -1.1], // image centre faces -x (the windows)
+    pano: { url: "/models/pano_living_warm.6b571a0c.webp", style: "warm" },
+  },
 ];
+
+export const roomsFor = (style: InteriorStyle | null) =>
+  FLAT_ROOMS.filter((r) => !r.pano || r.pano.style === style);
 
 /** Warm interior fill lights (no shadows): brighten rooms when walking through and after dark. */
 export const FLAT_FILL_LIGHTS: ReadonlyArray<[number, number, number]> = [

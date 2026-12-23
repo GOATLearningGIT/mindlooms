@@ -21,6 +21,9 @@ The tower must be optimized **without** `palette()` so these material names surv
 - **Overview**: dollhouse (ceiling clipped at 2.45 m), orbit with drag.
 - **Rooms** (`FLAT_ROOMS` in `config/models.ts`): stand at eye height (1.6 m, FOV 68°/80° portrait) and drag to look around. Same coordinates in every style, so switching style keeps the room. Four warm fill lights brighten rooms, more at night.
 
+## 360° renders
+A `FLAT_ROOMS` entry with `pano` shows an equirectangular image (2:1, WebP in `public/models/`, content-hashed name) on the inside of a sphere around the eye, unlit, in place of the live model. It is offered only for its `pano.style`. Current: `pano_living_warm.*.webp` (Warm living room). The image centre faces −x, the flat's windows.
+
 ## Loading
 - Tower: fetched only when the section is near the viewport on a capable device (existing IntersectionObserver gate). Poster shows until it is in the scene.
 - Flats: fetched only when a style is chosen in **Interiors**; the tower stays mounted (no re-download).
